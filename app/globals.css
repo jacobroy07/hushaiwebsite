@@ -1,11 +1,28 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
 
 :root {
-  --font-playfair: 'Playfair Display', serif;
-  --font-dm-sans: 'DM Sans', sans-serif;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --radius: 0.625rem;
 
+  /* Hushai brand colors */
   --navy: #0c1f3f;
   --navy-light: #1a3360;
   --gold: #c9a96e;
@@ -13,6 +30,18 @@
   --gold-pale: #faf6ee;
   --cream: #fdfbf7;
   --blue-mid: #2d5fa8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-mono: ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
 * {
@@ -24,17 +53,13 @@ html {
 }
 
 body {
-  font-family: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
-  background: #ffffff;
+  background: white;
   color: #1a2744;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
 }
 
 .font-display {
-  font-family: var(--font-playfair), 'Playfair Display', Georgia, serif;
-}
-
-.font-sans {
-  font-family: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
+  font-family: var(--font-playfair), Georgia, serif;
 }
 
 /* Scroll animations */
@@ -71,20 +96,12 @@ body {
   transform: translateX(0);
 }
 
-/* Gold shimmer divider */
+/* Gold divider */
 .gold-divider {
-  width: 64px;
+  width: 48px;
   height: 3px;
-  background: linear-gradient(90deg, #c9a96e, #e8d5b0, #c9a96e);
+  background: #c9a96e;
   border-radius: 2px;
-}
-
-/* Texture overlay */
-.texture-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 200px 200px;
-  pointer-events: none;
 }
 
 /* Stat card hover */
@@ -98,7 +115,7 @@ body {
 
 /* Service card */
 .service-card {
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
 }
 .service-card:hover {
   transform: translateY(-4px);
@@ -114,27 +131,17 @@ body {
   box-shadow: 0 12px 40px rgba(12, 31, 63, 0.1);
 }
 
-/* Gold accent button */
+/* Buttons */
 .btn-gold {
   background: linear-gradient(135deg, #c9a96e 0%, #b8904f 100%);
   color: #ffffff;
-  border: none;
-  position: relative;
-  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-.btn-gold::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.btn-gold:hover::after {
-  opacity: 1;
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(201, 169, 110, 0.4);
 }
 
-/* Navy button */
 .btn-navy {
   background: #0c1f3f;
   color: #ffffff;
@@ -146,40 +153,29 @@ body {
   box-shadow: 0 8px 24px rgba(12, 31, 63, 0.3);
 }
 
-/* Floating WhatsApp pulse */
+/* Hero */
+.hero-bg {
+  background: linear-gradient(135deg, #0c1f3f 0%, #1a3360 40%, #2d5fa8 100%);
+}
+
+/* Section backgrounds */
+.section-cream {
+  background: #fdfbf7;
+}
+.section-pale-gold {
+  background: #faf6ee;
+}
+
+/* Nav shadow on scroll */
+.nav-scrolled {
+  box-shadow: 0 2px 24px rgba(12, 31, 63, 0.08);
+}
+
+/* WhatsApp float pulse */
 @keyframes whatsapp-pulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.4); }
   50% { box-shadow: 0 0 0 12px rgba(22, 163, 74, 0); }
 }
 .whatsapp-float {
   animation: whatsapp-pulse 2.5s ease-in-out infinite;
-}
-
-/* Nav scroll shadow */
-.nav-scrolled {
-  box-shadow: 0 2px 24px rgba(12, 31, 63, 0.08);
-}
-
-/* Hero gradient */
-.hero-bg {
-  background: linear-gradient(135deg, #0c1f3f 0%, #1a3360 40%, #2d5fa8 100%);
-  position: relative;
-  overflow: hidden;
-}
-.hero-bg::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 70% 50%, rgba(201, 169, 110, 0.12) 0%, transparent 60%),
-              radial-gradient(ellipse at 20% 80%, rgba(45, 95, 168, 0.3) 0%, transparent 50%);
-  pointer-events: none;
-}
-
-/* Section bg */
-.section-cream {
-  background: var(--cream);
-}
-
-.section-pale-gold {
-  background: var(--gold-pale);
 }
